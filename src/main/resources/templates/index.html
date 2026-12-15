@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Building Planner</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card {
+            background: white;
+            width: 380px;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+        }
+        h1 { color: #1e3c72; margin-bottom: 5px; }
+        p { color: #666; margin-top: 0; }
+        input, select {
+            width: 90%;
+            padding: 13px;
+            margin: 8px 0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        button {
+            width: 98%;
+            padding: 14px;
+            margin-top: 12px;
+            background: #ff7b00;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover { background: #e66a00; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>🏠 Smart Building Planner</h1>
+    <p>Plan your dream home in seconds</p>
+
+    <form action="/plan" method="post">
+        <input type="number" name="length" placeholder="Plot Length (feet)" required>
+        <input type="number" name="width" placeholder="Plot Width (feet)" required>
+
+        <select name="bhk">
+            <option value="1">1 BHK</option>
+            <option value="2" selected>2 BHK</option>
+            <option value="3">3 BHK</option>
+        </select>
+
+        <select name="floors">
+            <option value="1">1 Floor</option>
+            <option value="2">2 Floors</option>
+            <option value="3">3 Floors</option>
+        </select>
+
+        <select name="quality">
+            <option value="1500">Normal Quality</option>
+            <option value="1800" selected>Medium Quality</option>
+            <option value="2200">Premium Quality</option>
+        </select>
+        <select name="facing">
+            <option value="East">East Facing</option>
+            <option value="West">West Facing</option>
+            <option value="North">North Facing</option>
+            <option value="South">South Facing</option>
+        </select>
+
+        <button type="submit">Generate Plan</button>
+    </form>
+</div>
+</body>
+</html>

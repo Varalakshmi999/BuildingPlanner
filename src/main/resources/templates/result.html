@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Your Plan</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin: 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+        }
+        h1 { margin-bottom: 5px; }
+        .plan {
+            border: 4px solid #1e3c72;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+            margin-top: 15px;
+        }
+        text { font-size: 15px; font-weight: bold; fill: #222; }
+        .size { font-size: 13px; font-weight: normal; }
+        .box {
+            background: white;
+            color: #222;
+            width: 420px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+        }
+        .box h3 { color: #1e3c72; }
+        a, button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 25px;
+            background: #ff7b00;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+        @media print {
+            body { background: white; color: black; }
+            a, button { display: none; }
+        }
+    </style>
+</head>
+<body>
+<h1>Your <span th:text="${bhk}"></span> BHK Plan</h1>
+<p>Plot: <span th:text="${length}"></span> x <span th:text="${width}"></span> feet</p>
+
+<!-- 1 BHK -->
+<svg th:if="${bhk == 1}" class="plan" width="320" height="420" viewBox="0 0 320 420">
+    <rect x="10" y="10" width="300" height="150" fill="#ffe0b2" stroke="black"/>
+    <text x="105" y="80">Living Room</text>
+    <text class="size" x="125" y="102">11 x 16 ft</text>
+
+    <rect x="10" y="160" width="180" height="150" fill="#c8e6c9" stroke="black"/>
+    <text x="55" y="230">Bedroom</text>
+    <text class="size" x="70" y="252">10 x 12 ft</text>
+
+    <rect x="190" y="160" width="120" height="150" fill="#d1c4e9" stroke="black"/>
+    <text x="215" y="230">Bathroom</text>
+    <text class="size" x="230" y="252">4 x 7 ft</text>
+
+    <rect x="10" y="310" width="300" height="100" fill="#f8bbd0" stroke="black"/>
+    <text x="130" y="355">Kitchen</text>
+    <text class="size" x="135" y="377">8 x 10 ft</text>
+</svg>
+
+<!-- 2 BHK -->
+<svg th:if="${bhk == 2}" class="plan" width="320" height="420" viewBox="0 0 320 420">
+    <rect x="10" y="10" width="300" height="130" fill="#ffe0b2" stroke="black"/>
+    <text x="105" y="70">Living Room</text>
+    <text class="size" x="125" y="92">11 x 16 ft</text>
+
+    <rect x="10" y="140" width="150" height="140" fill="#c8e6c9" stroke="black"/>
+    <text x="40" y="205">Bedroom 1</text>
+    <text class="size" x="55" y="227">10 x 12 ft</text>
+
+    <rect x="160" y="140" width="150" height="140" fill="#bbdefb" stroke="black"/>
+    <text x="190" y="205">Bedroom 2</text>
+    <text class="size" x="205" y="227">10 x 11 ft</text>
+
+    <rect x="10" y="280" width="170" height="130" fill="#f8bbd0" stroke="black"/>
+    <text x="65" y="340">Kitchen</text>
+    <text class="size" x="70" y="362">8 x 10 ft</text>
+
+    <rect x="180" y="280" width="130" height="130" fill="#d1c4e9" stroke="black"/>
+    <text x="210" y="340">Bathroom</text>
+    <text class="size" x="225" y="362">4 x 7 ft</text>
+    <!-- Main Door -->
+    <rect x="140" y="5" width="40" height="10" fill="white"/>
+    <path d="M 140 10 L 140 50 A 40 40 0 0 1 180 10" fill="none" stroke="brown" stroke-width="3"/>
+    <text class="size" x="185" y="28">Main Door</text>
+
+    <!-- Windows -->
+    <rect x="40" y="5" width="50" height="8" fill="#42a5f5"/>
+    <rect x="230" y="5" width="50" height="8" fill="#42a5f5"/>
+    <rect x="5" y="180" width="8" height="50" fill="#42a5f5"/>
+    <rect x="307" y="180" width="8" height="50" fill="#42a5f5"/>
+</svg>
+
+<!-- 3 BHK -->
+<svg th:if="${bhk == 3}" class="plan" width="320" height="460" viewBox="0 0 320 460">
+    <rect x="10" y="10" width="300" height="110" fill="#ffe0b2" stroke="black"/>
+    <text x="105" y="60">Living Room</text>
+    <text class="size" x="125" y="82">12 x 16 ft</text>
+
+    <rect x="10" y="120" width="150" height="110" fill="#c8e6c9" stroke="black"/>
+    <text x="40" y="170">Bedroom 1</text>
+    <text class="size" x="55" y="192">11 x 12 ft</text>
+
+    <rect x="160" y="120" width="150" height="110" fill="#bbdefb" stroke="black"/>
+    <text x="190" y="170">Bedroom 2</text>
+    <text class="size" x="205" y="192">10 x 12 ft</text>
+
+    <rect x="10" y="230" width="150" height="110" fill="#fff9c4" stroke="black"/>
+    <text x="40" y="280">Bedroom 3</text>
+    <text class="size" x="55" y="302">10 x 11 ft</text>
+
+    <rect x="160" y="230" width="150" height="110" fill="#d1c4e9" stroke="black"/>
+    <text x="195" y="280">Bathroom</text>
+    <text class="size" x="215" y="302">4 x 7 ft</text>
+
+    <rect x="10" y="340" width="300" height="110" fill="#f8bbd0" stroke="black"/>
+    <text x="130" y="390">Kitchen</text>
+    <text class="size" x="135" y="412">9 x 11 ft</text>
+</svg>
+<div class="box">
+    <p>Floors: <span th:text="${floors}"></span></p>
+    <p>Facing: <span th:text="${facing}"></span></p>
+    <p><b>Vastu Tip:</b> <span th:text="${tip}"></span></p>
+    <h3>Total Area: <span th:text="${area}"></span> sq.ft</h3>
+    <h3>Estimated Cost: Rs. <span th:text="${#numbers.formatDecimal(totalCost, 0, 'COMMA', 0, 'POINT')}"></span></h3>
+    <p>Cement: <span th:text="${cement}"></span> bags</p>
+    <p>Steel: <span th:text="${steel}"></span> kg</p>
+    <p>Bricks: <span th:text="${bricks}"></span></p>
+    <button onclick="window.print()">Print / Save PDF</button>
+    <a href="/">Back</a>
+</div>
+</body>
+</html>
