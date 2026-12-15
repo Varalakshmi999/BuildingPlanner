@@ -135,6 +135,9 @@
     <p>Floors: <span th:text="${floors}"></span></p>
     <p>Facing: <span th:text="${facing}"></span></p>
     <p><b>Vastu Tip:</b> <span th:text="${tip}"></span></p>
+    <p>Loan Amount (80%): Rs <span th:text="${loanAmount}"></span></p>
+    <p>Loan Time: <span th:text="${loanYears}"></span> Years, Interest 8.5%</p>
+    <p><b>Monthly EMI: Rs <span th:text="${emi}"></span></b></p>
     <h3>Total Area: <span th:text="${area}"></span> sq.ft</h3>
     <h3>Estimated Cost: Rs. <span th:text="${#numbers.formatDecimal(totalCost, 0, 'COMMA', 0, 'POINT')}"></span></h3>
     <p>Cement: <span th:text="${cement}"></span> bags</p>

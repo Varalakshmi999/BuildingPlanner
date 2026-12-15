@@ -21,6 +21,7 @@ public class HomeController {
                        @RequestParam int floors,
                        @RequestParam double quality,
                        @RequestParam String facing,
+                       @RequestParam int loanYears,
                        Model model) {
 
         double area = length * width * floors;
@@ -47,6 +48,15 @@ public class HomeController {
         }
         model.addAttribute("facing", facing);
         model.addAttribute("tip", tip);
+        double loanAmount = totalCost * 0.8;
+        double monthlyRate = 8.5 / 12 / 100;
+        int months = loanYears * 12;
+        double emi = loanAmount * monthlyRate * Math.pow(1 + monthlyRate, months)
+                / (Math.pow(1 + monthlyRate, months) - 1);
+
+        model.addAttribute("loanAmount", Math.round(loanAmount));
+        model.addAttribute("loanYears", loanYears);
+        model.addAttribute("emi", Math.round(emi));
 
         return "result";
     }
